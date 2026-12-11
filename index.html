@@ -285,8 +285,8 @@ const DEFAULT = {
     {mes:'Julho',     cubatao:820789.73, guaruja:239915.04, total:1060704.77,ref2025:1107998.55, meta:1020000},
     {mes:'Agosto',    cubatao:854589.44, guaruja:206959.53, total:1059583.89,ref2025:1112172.54, meta:1015000},
     {mes:'Setembro',  cubatao:762748.74, guaruja:212131.73, total:968788.74, ref2025:1094162.58, meta:1040000},
-    {mes:'Outubro',   cubatao:817533.09, guaruja:181059.22, total:1004480.07, ref2025:1137910.32, meta:1035000},
-    {mes:'Novembro',  cubatao:0, guaruja:0, total:0, ref2025:946713.57,  meta:0},
+    {mes:'Outubro',   cubatao:817533.09, guaruja:181059.22, total:998592.31, ref2025:1137910.32, meta:1035000},
+    {mes:'Novembro',  cubatao:663662.17, guaruja:169385.12, total:833047.29, ref2025:946713.57,  meta:0},
     {mes:'Dezembro',  cubatao:0, guaruja:0, total:0, ref2025:816492.58,  meta:0},
   ],
   logistica: [
@@ -300,7 +300,7 @@ const DEFAULT = {
     {mes:'Agosto',    entregas:777,corretas:759,erros:18,dev:4258.00,ee:2,ea:2, ev:6, em:0,ef:5,ed:2,es:1},
     {mes:'Setembro',  entregas:719,corretas:708,erros:11,dev:0,ee:2,ea:2,ev:2,em:0,ef:3,ed:1,es:1},
     {mes:'Outubro',   entregas:793,corretas:781,erros:12,dev:0,ee:3,ea:4,ev:0,em:0,ef:1,ed:4,es:0},
-    {mes:'Novembro',  entregas:0,corretas:0,erros:0,dev:0,ee:0,ea:0,ev:0,em:0,ef:0,ed:0,es:0},
+    {mes:'Novembro',  entregas:681,corretas:667,erros:17,dev:0,ee:1,ea:5,ev:5,em:0,ef:1,ed:5,es:0},
     {mes:'Dezembro',  entregas:0,corretas:0,erros:0,dev:0,ee:0,ea:0,ev:0,em:0,ef:0,ed:0,es:0},
   ],
   est_cub: [
@@ -312,7 +312,7 @@ const DEFAULT = {
     {mes:'Junho',    a:651903.33,b:50220.86,c:501816.31},
     {mes:'Julho',    a:642422.51,b:49014.81,c:503248.01},
     {mes:'Agosto',   a:530140.32,b:48708.71,c:501719.79},
-    {mes:'Setembro', a:617946.17,b:40693.24,c:505856.21},{mes:'Outubro',a:597544.52,b:46327.47,c:502042.25},{mes:'Novembro',a:0,b:0,c:0},{mes:'Dezembro',a:0,b:0,c:0},
+    {mes:'Setembro', a:617946.17,b:40693.24,c:505856.21},{mes:'Outubro',a:597544.52,b:46327.47,c:502042.25},{mes:'Novembro',a:794800.64,b:44229.25,c:504698.40},{mes:'Dezembro',a:0,b:0,c:0},
   ],
   est_gua: [
     {mes:'Janeiro',  a:231028.44,b:62538.71,c:57429.22},
@@ -323,7 +323,7 @@ const DEFAULT = {
     {mes:'Junho',    a:252346.75,b:55083.72,c:78476.56},
     {mes:'Julho',    a:257376.29,b:53180.42,c:78473.09},
     {mes:'Agosto',   a:261234.19,b:46482.28,c:79060.02},
-    {mes:'Setembro', a:243042.64,b:50840.42,c:78657.19},{mes:'Outubro',a:0,b:47167.49,c:370927.71},{mes:'Novembro',a:0,b:0,c:0},{mes:'Dezembro',a:0,b:0,c:0},
+    {mes:'Setembro', a:243042.64,b:50840.42,c:78657.19},{mes:'Outubro',a:243683.74,b:47167.49,c:80076.48},{mes:'Novembro',a:245711.21,b:60665.85,c:78086.37},{mes:'Dezembro',a:0,b:0,c:0},
   ],
   cmv: [
     {mes:'Janeiro',  fat:815167.18, ped:409073.29, nota:299617.30, r25:0.5734},
@@ -335,8 +335,8 @@ const DEFAULT = {
     {mes:'Julho',    fat:1060884.77,ped:680778.82, nota:678264.46, r25:0.6525},
     {mes:'Agosto',   fat:1059583.89,ped:652619.01, nota:474735.85, r25:0.7056},
     {mes:'Setembro', fat:968788.74,ped:594518.48,nota:706889.28,r25:0.6364},
-    {mes:'Outubro',  fat:1004480.07,ped:611904.75,nota:651055.27,r25:0.5834},
-    {mes:'Novembro', fat:0,ped:0,nota:0,r25:0.6289},
+    {mes:'Outubro',  fat:998592.31,ped:611904.75,nota:651055.27,r25:0.5834},
+    {mes:'Novembro', fat:833047.29,ped:856406.36,nota:593259.92,r25:0.6289},
     {mes:'Dezembro', fat:0,ped:0,nota:0,r25:0.7800},
   ],
   ensaio: [
@@ -481,8 +481,8 @@ async function onLogin() {
         // For vendas: if supabase total=0 but default total>0, use default
         if (key==='vendas' && !sb.total && def.total) return def;
         if (key==='logistica' && !sb.entregas && def.entregas) return def;
-        if (key==='est_cub' && !sb.a && def.a) return def;
-        if (key==='est_gua' && !sb.a && def.a) return def;
+        if (key==='est_cub' && !(sb.a+sb.b+sb.c) && (def.a+def.b+def.c)) return def;
+        if (key==='est_gua' && !(sb.a+sb.b+sb.c) && (def.a+def.b+def.c)) return def;
         if (key==='cmv' && !sb.fat && def.fat) return def;
         return sb;
       });
